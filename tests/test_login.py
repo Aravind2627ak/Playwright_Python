@@ -1,34 +1,27 @@
-
 from playwright.sync_api import Page, expect
 
-
-def test_login_page(page: Page):
-
-    page.goto("https://www.saucedemo.com/")
-
-    # Enter username
-    page.locator("#user-name").fill("standard_user")
-
-    # Enter password
-    page.locator("#password").fill("secret_sauce")
-
-    # Click login
-    page.locator("#login-button").click()
-
-    # Verify successful login
-    expect(page).to_have_url(
-        "https://www.saucedemo.com/inventory.html"
-    )
-#normal
+from pages.login_page import LoginPage
+from test_data.login_data import (
+    INVALID_LOGIN_ERROR,
+    INVALID_PASSWORD,
+    INVALID_USERNAME,
+    INVENTORY_URL,
+    VALID_PASSWORD,
+    VALID_USERNAME,
+)
 
 
-def test_invalid_login(page: Page):
-    page.goto("https://www.saucedemo.com/")
+def test_login_page(page: Page) -> None:
+    login_page = LoginPage(page)
+    login_page.open()
+    login_page.login(VALID_USERNAME, VALID_PASSWORD)
 
-    page.locator("#user-name").fill("invalid_user")
-    page.locator("#password").fill("invalid_password")
-    page.locator("#login-button").click()
+    expect(page).to_have_url(INVENTORY_URL)
 
-    expect(page.locator("[data-test='error']")).to_contain_text(
-        "Username and password do not match"
-    )
+
+def test_invalid_login(page: Page) -> None:
+    login_page = LoginPage(page)
+    login_page.open()
+    login_page.login(INVALID_USERNAME, INVALID_PASSWORD)
+
+    expect(login_page.error_message).to_contain_text(INVALID_LOGIN_ERROR)
