@@ -20,3 +20,15 @@ def test_login_page(page: Page):
         "https://www.saucedemo.com/inventory.html"
     )
 #normal
+
+
+def test_invalid_login(page: Page):
+    page.goto("https://www.saucedemo.com/")
+
+    page.locator("#user-name").fill("invalid_user")
+    page.locator("#password").fill("invalid_password")
+    page.locator("#login-button").click()
+
+    expect(page.locator("[data-test='error']")).to_contain_text(
+        "Username and password do not match"
+    )
