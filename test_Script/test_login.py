@@ -1,3 +1,4 @@
+import allure
 from playwright.sync_api import Page, expect
 
 from pages.login_page import LoginPage
@@ -11,6 +12,8 @@ from test_data.login_data import (
 )
 
 
+@allure.feature("Login")
+@allure.title("Successful login")
 def test_login_page(page: Page) -> None:
     login_page = LoginPage(page)
     login_page.open()
@@ -19,6 +22,8 @@ def test_login_page(page: Page) -> None:
     expect(page).to_have_url(INVENTORY_URL)
 
 
+@allure.feature("Login")
+@allure.title("Login fails with invalid credentials")
 def test_invalid_login(page: Page) -> None:
     login_page = LoginPage(page)
     login_page.open()

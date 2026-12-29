@@ -6,4 +6,6 @@ __pycache__/
 .env
 test-results/
 playwright-report/
+allure-results/
+allure-report/
 
