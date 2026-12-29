@@ -19,3 +19,4 @@ def test_login_page(page: Page):
     expect(page).to_have_url(
         "https://www.saucedemo.com/inventory.html"
     )
+#normal
